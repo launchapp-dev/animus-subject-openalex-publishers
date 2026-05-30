@@ -1,0 +1,59 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-openalex-publishers"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "OpenAlex publishers subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-openalex-publishers"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "openalex.publisher/list",
+  "openalex.publisher/get",
+  "openalex.publisher/schema",
+  "health/check",
+]
+subject_kinds = ["openalex.publisher"]
+
+[[env]]
+key = "OPENALEX_PUBLISHER_SEARCH"
+description = "Optional OpenAlex publisher search query. Defaults to Springer Nature."
+required = false
+
+[[env]]
+key = "OPENALEX_API_URL"
+description = "Optional OpenAlex API base URL. Defaults to https://api.openalex.org."
+required = false
+
+[[env]]
+key = "OPENALEX_PUBLISHER_FILTER"
+description = "Optional OpenAlex publishers filter expression."
+required = false
+
+[[env]]
+key = "OPENALEX_PUBLISHER_SORT"
+description = "Optional OpenAlex publishers sort expression."
+required = false
+
+[[env]]
+key = "OPENALEX_PUBLISHER_LOCAL_QUERY"
+description = "Optional local text query applied to publishers after fetch."
+required = false
+
+[[env]]
+key = "OPENALEX_PUBLISHER_LIMIT"
+description = "Optional maximum publisher count from 1 to 100. Defaults to 25."
+required = false
+
+[[env]]
+key = "OPENALEX_MAILTO"
+description = "Optional contact email sent to OpenAlex polite pool."
+required = false
